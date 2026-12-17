@@ -454,14 +454,10 @@ def _nav_rail():
             ui.tags.nav(
                 _nav_item("nav_dashboard", "dashboard", "Dashboard", active=True),
                 _nav_item("nav_profit_leak_scanner", "profit_leak_scanner", "Profit Leak Scanner"),
-                _nav_item("nav_daily_diagnosis", "daily_diagnosis", "Daily Diagnosis"),
-                _nav_item("nav_creative_intelligence", "creative_intelligence", "Creative Intelligence"),
-                _nav_item("nav_funnel_reconciliation", "funnel_reconciliation", "Funnel Reconciliation"),
-                _nav_item("nav_supplement_economics", "supplement_economics", "Unit Economics"),
+                # Temporarily hidden from nav: daily_diagnosis, creative_intelligence,
+                # funnel_reconciliation, supplement_economics, saleor_mcp,
+                # ingredient_research, postex. Panels remain mounted in navset_hidden.
                 _nav_item("nav_ai_reports", "ai_reports", "Ads Performance"),
-                _nav_item("nav_saleor_mcp", "saleor_mcp", "Saleor MCP"),
-                _nav_item("nav_ingredient_research", "ingredient_research", "Ingredient Lab"),
-                _nav_item("nav_postex", "postex", "PostEx"),
                 class_="app-nav-list",
                 **{"aria-label": "Main"},
             ),

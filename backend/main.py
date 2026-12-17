@@ -11,7 +11,7 @@ from typing import List, Optional, Dict, Any
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Depends, Request, WebSocket, WebSocketDisconnect, Query
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, RedirectResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import desc
@@ -1671,6 +1671,11 @@ try:
     from shiny_app.app import shiny_app as _shiny_app
     from starlette.routing import Mount
     app.mount("/dashboard", _shiny_app)
+
+    @app.get("/", include_in_schema=False)
+    async def root_redirect():
+        return RedirectResponse(url="/dashboard/", status_code=307)
+
     startup_logger.info("Shiny dashboard mounted at /dashboard")
 except ImportError as e:
     startup_logger.warning(f"Shiny dashboard not available (missing dependency): {e}")
