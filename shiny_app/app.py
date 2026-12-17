@@ -4,6 +4,7 @@ Embedded in FastAPI via ASGI mount at /dashboard.
 
 - Profit Leak Scanner: deterministic funnel leak detection ranked by impact
 - Ads Performance: per-account reports, campaign dropdowns, and campaign actions
+- Shiny App
 """
 
 from shiny import App
