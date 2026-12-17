@@ -21,10 +21,6 @@ class Settings:
         "DATABASE_URL",
         "postgresql://kayapure:kayapure123@localhost:5432/kayapure_db",
     )
-    DATABASE_URL_ASYNC: str = os.getenv(
-        "DATABASE_URL_ASYNC",
-        "postgresql+asyncpg://kayapure:kayapure123@localhost:5432/kayapure_db",
-    )
 
     # LLM
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")

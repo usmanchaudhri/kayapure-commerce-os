@@ -60,7 +60,6 @@ services:
     environment:
       # Point to the PostgreSQL service by hostname (Docker DNS resolution)
       DATABASE_URL: postgresql://kayapure:kayapure123@db:5432/kayapure_db
-      DATABASE_URL_ASYNC: postgresql+asyncpg://kayapure:kayapure123@db:5432/kayapure_db
       
       # Ensure the app listens on all interfaces (0.0.0.0) inside the container
       HOST: 0.0.0.0

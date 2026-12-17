@@ -1,25 +1,25 @@
+# KayaPure Commerce OS — backend direct dependencies.
+# This is the hand-maintained source list. After editing it, regenerate the
+# fully pinned lock file used by Docker:
+#   uv pip compile backend/requirements.txt -o backend/requirements.lock \
+#     --python-version 3.11 --python-platform x86_64-manylinux_2_28
+
 fastapi==0.115.0
 uvicorn[standard]==0.30.0
 sqlalchemy==2.0.35
 psycopg2-binary==2.9.9
-asyncpg==0.29.0
-alembic==1.13.0
+
+# LLM orchestration (LangGraph workflow + LangChain provider clients)
 langgraph>=0.2.0
-langchain>=0.3.0
+langchain-core>=1.0.0
 langchain-openai>=0.2.0
-langgraph-checkpoint-postgres>=2.0.0
 langchain-google-genai>=2.0.0
+
 pydantic>=2.0.0
 python-dotenv==1.0.1
-websockets>=12.0
 cryptography>=42.0.0
 httpx>=0.27.0
-langsmith>=0.1.0
+
+# Shiny dashboard
 shiny>=1.0.0
-shinywidgets>=0.3.0
-plotly>=5.18.0
 fpdf2>=2.7.0
-# Ingredient research Agent #1 (CAMEL Workforce)
-# Pin mcp<2 for camel-ai FastMCP import compatibility.
-camel-ai[model_platforms]>=0.2.90
-mcp>=1.3.0,<2

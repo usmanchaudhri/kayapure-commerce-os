@@ -8,8 +8,8 @@ A full-stack autonomous commerce platform that uses **LangGraph agentic workflow
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                    Frontend (React)                      │
-│  Control Tower │ Action Queue │ Inventory │ Diagnostic   │
+│              Shiny Dashboard (shiny_app/)                │
+│  Dashboard │ AI Reports │ PostEx │ Saleor MCP │ ...      │
 └──────────────────────┬──────────────────────────────────┘
                        │ REST + WebSocket
 ┌──────────────────────▼──────────────────────────────────┐
@@ -54,27 +54,11 @@ kayapure-commerce-os/
 │   └── migrations/
 │       └── 001_initial_schema.sql  # PostgreSQL schema + seed data
 │
-├── frontend/                   # React 19 + Vite + Tailwind dashboard
-│   ├── package.json            # Node.js dependencies
-│   ├── vite.config.ts          # Vite configuration
-│   ├── tsconfig.json           # TypeScript configuration
-│   ├── client/
-│   │   ├── index.html          # HTML entry point
-│   │   └── src/
-│   │       ├── App.tsx         # Routes & layout
-│   │       ├── index.css       # Mission Control dark theme
-│   │       ├── pages/
-│   │       │   ├── ControlTower.tsx       # Main dashboard with P&L + agent graph
-│   │       │   ├── ActionQueue.tsx        # Approve/deny agent proposals
-│   │       │   ├── Inventory.tsx          # SKU management & risk monitoring
-│   │       │   ├── VMTelemetry.tsx        # Firecracker VM audit trail
-│   │       │   └── DiagnosticStorefront.tsx  # AI supplement protocol generator
-│   │       ├── components/
-│   │       │   └── DashboardLayout.tsx    # Sidebar + top bar layout
-│   │       └── lib/
-│   │           └── api.ts      # API client for backend communication
-│   └── server/
-│       └── index.ts            # Static file server (production)
+├── shiny_app/                  # Shiny dashboard frontend (served by backend)
+│   ├── app.py                  # Shiny app entry point
+│   ├── handlers/               # Reactive handlers per tab
+│   ├── lib/                    # API clients, PDF/report helpers
+│   └── ui/                     # UI layout and tabs
 │
 └── README.md                   # This file
 ```
@@ -86,7 +70,6 @@ kayapure-commerce-os/
 ### Prerequisites
 
 - **Python 3.11+**
-- **Node.js 20+** (with pnpm)
 - **PostgreSQL 14+**
 
 ### 1. Backend Setup
@@ -102,26 +85,16 @@ sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE kayapure_commerce TO 
 # Run migrations
 psql -U kayapure -d kayapure_commerce -f migrations/001_initial_schema.sql
 
-# Install Python dependencies
-pip install -r requirements.txt
+# Install Python dependencies (pinned lock file)
+pip install -r requirements.lock
 
 # Start the backend
 uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### 2. Frontend Setup
+### 2. Dashboard
 
-```bash
-cd frontend
-
-# Install dependencies
-pnpm install
-
-# Start the dev server
-pnpm run dev
-```
-
-The frontend runs on `http://localhost:3000` and connects to the backend at `http://localhost:8000`.
+The Shiny dashboard lives in `shiny_app/` and is mounted and served by the FastAPI backend at `http://localhost:8000/dashboard` — there is no separate frontend build or dev server.
 
 ---
 

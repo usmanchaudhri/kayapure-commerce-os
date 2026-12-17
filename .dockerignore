@@ -2,8 +2,7 @@
 .git
 .gitignore
 
-# Frontend (not needed in backend image)
-frontend/
+# Docs (not needed in backend image)
 docs/
 
 # Python artifacts
@@ -11,6 +10,10 @@ __pycache__
 *.pyc
 *.pyo
 *.egg-info
+.venv
+venv
+.pytest_cache
+.mypy_cache
 
 # Environment files (secrets injected at runtime, not baked in)
 backend/.env

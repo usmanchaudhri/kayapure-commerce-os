@@ -14,8 +14,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
-COPY backend/requirements.txt .
-RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+# Install the fully pinned lock file (generated from requirements.txt) so pip
+# never has to resolve/backtrack the dependency graph during the image build.
+COPY backend/requirements.lock .
+RUN pip install --no-cache-dir --prefix=/install -r requirements.lock
 
 # ---------- Stage 2: Runtime ----------
 FROM python:3.11-slim AS runtime
